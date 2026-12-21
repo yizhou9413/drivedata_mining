@@ -1,0 +1,37 @@
+# Standalone pure-vision full-clip video summarization & tagging config
+
+source:
+  # Accepts scene_index.json (raw_tags ignored), an MP4 root directory, or a .txt/.jsonl manifest
+  path: "/mnt/data/pre-research/users/gac_dangl/gac_zhouyi/data_mine/outputs/cache/new_clear_train_lmdb_2_scene_index.json"
+  type: "auto"           # "auto" | "scene_index" | "dir" | "manifest"
+  video_glob: "*.mp4"
+
+output_dir: "/mnt/data/pre-research/users/gac_dangl/gac_zhouyi/data_mine/outputs/clip_tagger"
+
+video:
+  num_frames: 10         # Uniformly sampled frames across the ~20s clip
+  view_mode: "front_wide"  # "front_wide" (fast, focused) | "front_3cam" | "raw"
+  target_width: 672      # Resized width (rounded to multiple of 28)
+  assumed_hz: 2.0        # True frame rate of virtual_camera_2hz.mp4 (header fps=25 is ignored)
+  burn_timestamp: true
+
+model:
+  model_path: "Qwen/Qwen3-VL-8B-Instruct"
+  hf_cache_dir: "/mnt/cpfs_a800_large/workspace/gac_dangling/.hf_cache"
+  hf_endpoint: "https://huggingface.co"
+  device: "cuda:0"
+  torch_dtype: "bfloat16"
+  attn_implementation: "sdpa"
+  input_format: "video"  # "video" | "images"
+  min_pixels: 100352     # 128 * 28 * 28
+  max_pixels: 250880     # 320 * 28 * 28
+  max_new_tokens: 512
+
+runtime:
+  batch_size: 8
+  decode_workers: 8
+  prefetch_batches: 3
+  resume: true
+  limit: 0               # 0 = traverse all clips; set e.g. 50 for pilot audit
+  save_raw_output: false
+  catalog_refresh_every: 100

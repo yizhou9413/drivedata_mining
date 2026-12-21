@@ -1,0 +1,32 @@
+# Keep local datasets, generated outputs and development environments out of Git.
+/*
+!/.gitignore
+!/README.md
+!/data_mine/
+/data_mine/*
+!/data_mine/README.md
+!/data_mine/clip_tagger/
+!/data_mine/configs/
+!/data_mine/docs/
+!/data_mine/scripts/
+/data_mine/docs/superpowers/
+
+# Track the reproducibility scripts for the latest rural-road review.
+!/results/
+/results/*
+!/results/rural_rescreen_1131_20261217/
+/results/rural_rescreen_1131_20261217/*
+!/results/rural_rescreen_1131_20261217/*.py
+!/results/rural_rescreen_1131_20261217/README.md
+
+__pycache__/
+*.py[cod]
+.venv*/
+.env*
+*.pem
+*.key
+*.csv
+*.jsonl
+*.lmdb
+*.mp4
+*.log
